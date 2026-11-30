@@ -1,0 +1,6 @@
+{
+  "name": "SwaRogya",
+  "description": "Holistic AI wellness coach, fitness tracker, yoga and gym video studio, smart hydration alarm, sleep-synced morning routine, and nutrition companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
