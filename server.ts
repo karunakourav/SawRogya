@@ -19,9 +19,11 @@ app.use(express.json({ limit: '1mb' }));
 // Ephemeral in-memory fallback when SESSION_SECRET is not set in environment
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-
-const DATA_DIR = path.resolve(__dirname, 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.resolve('/tmp', 'swarogya-data')
+  : path.resolve(__dirname, 'data');
 const STORE_FILE = path.resolve(DATA_DIR, 'swarogya_store.json');
+
 
 interface StoredUser {
   id: string;
@@ -575,9 +577,14 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SwaRogya server running on http://0.0.0.0:${PORT}`);
+   app.listen(PORT, '0.0.0.0', () => {
+    console.log(`SwaRogya server running on http://0.0.0:${PORT}`);
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
+
