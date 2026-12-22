@@ -8,6 +8,8 @@ import {
 import { AuthUser, LanguageMode } from '../types';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import { PWAInstallButton } from './PWAInstallButton';
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 
 interface LoginViewProps {
   language: LanguageMode;
@@ -42,7 +44,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
     setIsSubmitting(true);
 
     try {
-      const endpoint = mode === 'login' ? '/api/auth/login' : '/api/auth/register';
+      const endpoint = mode === 'login' ? `/api/auth/login` : `/api/auth/register`;
       const body =
         mode === 'login'
           ? { email: email.trim(), password }
@@ -70,7 +72,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
     setError(null);
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/auth/demo', { method: 'POST' });
+      const response = await fetch(`/api/auth/demo`, { method: 'POST' });
       const data = await response.json();
       if (!response.ok) {
         throw new Error(data.error || 'Unable to launch demo session.');

@@ -39,6 +39,8 @@ import { HitaishiPopup } from './components/HitaishiPopup';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { googleSignIn, googleSignOut, initDriveAuth } from './lib/googleDrive';
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 
 interface UserWellnessState {
   profile: UserProfile;
@@ -255,7 +257,7 @@ export default function App() {
     setHasLoadedServerState(false);
 
     try {
-      const res = await fetch('/api/user/state', {
+      const res = await fetch(`/api/user/state`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -359,7 +361,7 @@ export default function App() {
       window.clearTimeout(saveTimerRef.current);
     }
     saveTimerRef.current = window.setTimeout(() => {
-      fetch('/api/user/state', {
+      fetch(`/api/user/state`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -539,7 +541,7 @@ export default function App() {
         headers.Authorization = `Bearer ${authToken}`;
       }
 
-      const response = await fetch('/api/chat', {
+      const response = await fetch(`/api/chat`, {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -661,7 +663,7 @@ export default function App() {
         headers.Authorization = `Bearer ${authToken}`;
       }
 
-      const response = await fetch('/api/weekly-insights', {
+      const response = await fetch(`/api/weekly-insights`, {
         method: 'POST',
         headers,
         body: JSON.stringify({
